@@ -8,8 +8,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   if (!session?.user) return Response.json({ error: "No autorizado" }, { status: 401 })
 
   const { id } = await params
-  const category = await prisma.category.findUnique({ where: { id } })
+  const userId = session.user.id
+
+  const category = await prisma.category.findFirst({
+    where: { id, OR: [{ userId: null }, { userId }] },
+  })
   if (!category) return Response.json({ error: "Categoría no encontrada" }, { status: 404 })
+  if (category.isDefault) return Response.json({ error: "No se puede editar una categoría predeterminada" }, { status: 403 })
+  if (category.userId && category.userId !== userId) return Response.json({ error: "Sin permiso" }, { status: 403 })
 
   const body = await req.json()
   const parsed = categorySchema.partial().safeParse(body)
@@ -30,13 +36,18 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   if (!session?.user) return Response.json({ error: "No autorizado" }, { status: 401 })
 
   const { id } = await params
-  const category = await prisma.category.findUnique({ where: { id } })
+  const userId = session.user.id
+
+  const category = await prisma.category.findFirst({
+    where: { id, OR: [{ userId: null }, { userId }] },
+  })
   if (!category) return Response.json({ error: "Categoría no encontrada" }, { status: 404 })
   if (category.isDefault) {
     return Response.json({ error: "No se puede eliminar una categoría predeterminada" }, { status: 403 })
   }
+  if (category.userId && category.userId !== userId) return Response.json({ error: "Sin permiso" }, { status: 403 })
 
-  const txCount = await prisma.transaction.count({ where: { categoryId: id } })
+  const txCount = await prisma.transaction.count({ where: { categoryId: id, userId } })
   if (txCount > 0) {
     return Response.json({ error: `Hay ${txCount} transacciones con esta categoría. Eliminá las transacciones primero.` }, { status: 409 })
   }

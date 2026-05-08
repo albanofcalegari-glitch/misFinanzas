@@ -51,20 +51,26 @@ async function main() {
   const categoryMap: Record<string, string> = {}
 
   for (const cat of expenseCategories) {
-    const c = await prisma.category.upsert({
-      where: { name_type: { name: cat.name, type: CategoryType.EXPENSE } },
-      update: {},
-      create: { ...cat, type: CategoryType.EXPENSE, isDefault: true },
+    let c = await prisma.category.findFirst({
+      where: { name: cat.name, type: CategoryType.EXPENSE, userId: null },
     })
+    if (!c) {
+      c = await prisma.category.create({
+        data: { ...cat, type: CategoryType.EXPENSE, isDefault: true },
+      })
+    }
     categoryMap[`E_${cat.name}`] = c.id
   }
 
   for (const cat of incomeCategories) {
-    const c = await prisma.category.upsert({
-      where: { name_type: { name: cat.name, type: CategoryType.INCOME } },
-      update: {},
-      create: { ...cat, type: CategoryType.INCOME, isDefault: true },
+    let c = await prisma.category.findFirst({
+      where: { name: cat.name, type: CategoryType.INCOME, userId: null },
     })
+    if (!c) {
+      c = await prisma.category.create({
+        data: { ...cat, type: CategoryType.INCOME, isDefault: true },
+      })
+    }
     categoryMap[`I_${cat.name}`] = c.id
   }
 

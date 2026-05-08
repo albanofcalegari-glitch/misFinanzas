@@ -17,6 +17,7 @@ model User {
 
   transactions  Transaction[]
   monthClosures MonthClosure[]
+  categories    Category[]
 
   @@map("users")
 }
@@ -30,12 +31,16 @@ model Category {
 
   isDefault Boolean @default(false) @map("is_default")
 
+  userId String? @map("user_id")
+  user   User?   @relation(fields: [userId], references: [id])
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   transactions Transaction[]
 
-  @@unique([name, type])
+  @@unique([name, type, userId])
+  @@index([userId])
   @@map("categories")
 }
 
