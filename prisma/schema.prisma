@@ -15,7 +15,8 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  transactions Transaction[]
+  transactions  Transaction[]
+  monthClosures MonthClosure[]
 
   @@map("users")
 }
@@ -72,4 +73,19 @@ model Transaction {
 enum TransactionType {
   INCOME
   EXPENSE
+}
+
+model MonthClosure {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  user        User     @relation(fields: [userId], references: [id])
+  label       String
+  periodStart DateTime @db.Date @map("period_start")
+  periodEnd   DateTime @db.Date @map("period_end")
+  closedAt    DateTime @default(now()) @map("closed_at")
+  summary     Json
+
+  @@unique([userId, periodStart])
+  @@index([userId])
+  @@map("month_closures")
 }

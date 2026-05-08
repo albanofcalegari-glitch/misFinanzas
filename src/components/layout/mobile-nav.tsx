@@ -2,12 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, ArrowLeftRight, Tags } from "lucide-react"
+import { LayoutDashboard, ArrowLeftRight, Tags, CalendarCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/transacciones", label: "Movimientos", icon: ArrowLeftRight },
+  { href: "/cierres", label: "Cierres", icon: CalendarCheck },
   { href: "/categorias", label: "Categorías", icon: Tags },
 ]
 
