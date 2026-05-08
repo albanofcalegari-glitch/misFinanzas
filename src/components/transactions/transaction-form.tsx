@@ -90,6 +90,7 @@ export function TransactionForm({ categories, editing, onSubmit, onCancel }: Tra
               if (v === "" || /^\d*\.?\d{0,2}$/.test(v)) setAmount(v)
             }}
             className="text-xl font-semibold h-12 flex-1"
+            autoFocus
             required
           />
           <select
@@ -106,15 +107,15 @@ export function TransactionForm({ categories, editing, onSubmit, onCancel }: Tra
 
       <div className="space-y-2">
         <Label>Categoría</Label>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
           {filteredCategories.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setCategoryId(cat.id)}
-              className={`flex items-center gap-2 p-2 rounded-lg border text-xs transition-colors ${
+              className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs transition-colors touch-manipulation ${
                 categoryId === cat.id
-                  ? "border-primary bg-primary/5 font-medium"
+                  ? "border-primary bg-primary/10 font-medium"
                   : "border-border hover:border-primary/50"
               }`}
             >
@@ -138,30 +139,35 @@ export function TransactionForm({ categories, editing, onSubmit, onCancel }: Tra
         />
       </div>
 
-      <div className="space-y-2">
-        <Label>Fecha</Label>
-        <Input
-          type="date"
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          required
-        />
+      <div className="grid grid-cols-2 gap-3">
+        <div className="space-y-2">
+          <Label>Fecha</Label>
+          <Input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label>Notas (opc.)</Label>
+          <Input
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Detalle..."
+          />
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label>Notas (opcional)</Label>
-        <Input
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Detalle adicional..."
-        />
-      </div>
-
-      <div className="flex gap-2 pt-2">
-        <Button type="button" variant="outline" className="flex-1" onClick={onCancel}>
+      <div className="flex gap-2 pt-2 pb-4">
+        <Button type="button" variant="outline" className="flex-1 h-11" onClick={onCancel}>
           Cancelar
         </Button>
-        <Button type="submit" className="flex-1" disabled={saving}>
+        <Button
+          type="submit"
+          className="flex-1 h-11 bg-gradient-to-r from-[#7c5cfc] to-[#c084fc] hover:from-[#6b4ce8] hover:to-[#b070f0] text-white"
+          disabled={saving}
+        >
           {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           {editing ? "Guardar" : "Agregar"}
         </Button>

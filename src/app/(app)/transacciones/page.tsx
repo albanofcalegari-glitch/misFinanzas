@@ -91,6 +91,13 @@ export default function TransaccionesPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-semibold">Transacciones</h2>
+        <Button
+          size="sm"
+          className="bg-gradient-to-r from-[#7c5cfc] to-[#c084fc] hover:from-[#6b4ce8] hover:to-[#b070f0] text-white"
+          onClick={() => setFormOpen(true)}
+        >
+          <Plus className="h-4 w-4 mr-1" /> Agregar
+        </Button>
       </div>
 
       <TransactionFilters
@@ -116,16 +123,8 @@ export default function TransaccionesPage() {
         />
       )}
 
-      <Button
-        size="lg"
-        className="fixed bottom-20 right-4 h-14 w-14 rounded-full shadow-lg z-40 bg-gradient-to-br from-[#7c5cfc] to-[#c084fc] hover:from-[#6b4ce8] hover:to-[#b070f0] text-white"
-        onClick={() => setFormOpen(true)}
-      >
-        <Plus className="h-6 w-6" />
-      </Button>
-
       <Sheet open={formOpen} onOpenChange={(open) => { if (!open) handleFormClose() }}>
-        <SheetContent side="bottom" className="h-[85vh] rounded-t-2xl overflow-y-auto">
+        <SheetContent side="bottom" className="h-[85vh] sm:h-[70vh] rounded-t-2xl overflow-y-auto">
           <SheetHeader>
             <SheetTitle>{editingTx ? "Editar Transacción" : "Nueva Transacción"}</SheetTitle>
           </SheetHeader>

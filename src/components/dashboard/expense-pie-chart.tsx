@@ -18,15 +18,15 @@ export function ExpensePieChart({ data, currency }: ExpensePieChartProps) {
         <CardTitle className="text-base">Gastos por Categoría</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="h-[200px]">
+        <div className="h-[180px] sm:h-[220px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={data}
                 cx="50%"
                 cy="50%"
-                innerRadius={50}
-                outerRadius={80}
+                innerRadius={40}
+                outerRadius={70}
                 dataKey="total"
                 nameKey="name"
                 stroke="none"
@@ -48,15 +48,15 @@ export function ExpensePieChart({ data, currency }: ExpensePieChartProps) {
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="grid grid-cols-2 gap-2 mt-3">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2">
           {data.map((d) => (
-            <div key={d.name} className="flex items-center gap-2 text-xs">
+            <div key={d.name} className="flex items-center gap-1.5 text-xs min-w-0">
               <div
-                className="h-2.5 w-2.5 rounded-full shrink-0"
+                className="h-2 w-2 rounded-full shrink-0"
                 style={{ backgroundColor: d.color }}
               />
               <span className="truncate text-muted-foreground">{d.name}</span>
-              <span className="ml-auto font-medium">
+              <span className="ml-auto font-medium shrink-0">
                 {total > 0 ? Math.round((d.total / total) * 100) : 0}%
               </span>
             </div>

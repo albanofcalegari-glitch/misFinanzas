@@ -32,10 +32,10 @@ export function TransactionFilters({
   onCategoryChange,
 }: TransactionFiltersProps) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       <MonthSelector month={month} year={year} onChange={onMonthChange} />
 
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-1.5">
         {typeOptions.map((opt) => (
           <button
             key={opt.label}
@@ -53,38 +53,40 @@ export function TransactionFilters({
       </div>
 
       {categories.length > 0 && (
-        <div className="flex gap-1.5 flex-wrap">
-          <button
-            onClick={() => onCategoryChange(null)}
-            className={cn(
-              "px-2.5 py-1 text-xs rounded-full border transition-colors",
-              !categoryFilter
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-background text-muted-foreground border-border"
-            )}
-          >
-            Todas
-          </button>
-          {categories
-            .filter((c) => !typeFilter || c.type === typeFilter)
-            .map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => onCategoryChange(cat.id === categoryFilter ? null : cat.id)}
-                className={cn(
-                  "px-2.5 py-1 text-xs rounded-full border transition-colors flex items-center gap-1",
-                  categoryFilter === cat.id
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-background text-muted-foreground border-border"
-                )}
-              >
-                <div
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: cat.color }}
-                />
-                {cat.name}
-              </button>
-            ))}
+        <div className="overflow-x-auto -mx-4 px-4 scrollbar-hide">
+          <div className="flex gap-1.5 w-max pb-1">
+            <button
+              onClick={() => onCategoryChange(null)}
+              className={cn(
+                "px-2.5 py-1 text-xs rounded-full border transition-colors whitespace-nowrap",
+                !categoryFilter
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-background text-muted-foreground border-border"
+              )}
+            >
+              Todas
+            </button>
+            {categories
+              .filter((c) => !typeFilter || c.type === typeFilter)
+              .map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => onCategoryChange(cat.id === categoryFilter ? null : cat.id)}
+                  className={cn(
+                    "px-2.5 py-1 text-xs rounded-full border transition-colors flex items-center gap-1 whitespace-nowrap",
+                    categoryFilter === cat.id
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-background text-muted-foreground border-border"
+                  )}
+                >
+                  <div
+                    className="h-2 w-2 rounded-full shrink-0"
+                    style={{ backgroundColor: cat.color }}
+                  />
+                  {cat.name}
+                </button>
+              ))}
+          </div>
         </div>
       )}
     </div>

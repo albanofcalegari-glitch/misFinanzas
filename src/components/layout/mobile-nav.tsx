@@ -6,7 +6,7 @@ import { LayoutDashboard, ArrowLeftRight, Tags, CalendarCheck } from "lucide-rea
 import { cn } from "@/lib/utils"
 
 const navItems = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/", label: "Inicio", icon: LayoutDashboard },
   { href: "/transacciones", label: "Movimientos", icon: ArrowLeftRight },
   { href: "/cierres", label: "Cierres", icon: CalendarCheck },
   { href: "/categorias", label: "Categorías", icon: Tags },
@@ -17,7 +17,7 @@ export function MobileNav() {
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur border-t pb-[env(safe-area-inset-bottom)]">
-      <div className="flex items-center justify-around h-16">
+      <div className="flex items-center justify-around h-14 max-w-lg mx-auto">
         {navItems.map((item) => {
           const active = pathname === item.href
           return (
@@ -25,14 +25,14 @@ export function MobileNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center gap-1 px-3 py-2 text-xs transition-colors min-w-[64px]",
+                "flex flex-col items-center gap-0.5 px-2 py-1.5 text-[10px] transition-colors min-w-0 flex-1",
                 active
                   ? "text-primary font-medium"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
               <item.icon className={cn("h-5 w-5", active && "stroke-[2.5]")} />
-              {item.label}
+              <span className="truncate">{item.label}</span>
             </Link>
           )
         })}

@@ -79,7 +79,7 @@ export default function DashboardPage() {
   }))
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       <div className="flex items-center justify-between gap-2">
         <MonthSelector month={month} year={year} onChange={(m, y) => { setMonth(m); setYear(y) }} />
         {currencies.length > 1 && (
@@ -91,9 +91,10 @@ export default function DashboardPage() {
 
       {data.moneyLeaks.length > 0 && <MoneyLeaks leaks={data.moneyLeaks} />}
 
-      {categoryData.length > 0 && <ExpensePieChart data={categoryData} currency={currency} />}
-
-      {trendData.length > 1 && <IncomeExpenseBar data={trendData} currency={currency} />}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {categoryData.length > 0 && <ExpensePieChart data={categoryData} currency={currency} />}
+        {trendData.length > 1 && <IncomeExpenseBar data={trendData} currency={currency} />}
+      </div>
 
       {trendData.length > 1 && <TrendLineChart data={trendData} currency={currency} />}
 
