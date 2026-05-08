@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { TransactionList } from "@/components/transactions/transaction-list"
 import { TransactionForm } from "@/components/transactions/transaction-form"
 import { TransactionFilters } from "@/components/transactions/transaction-filters"
+import { CategorySubtotal } from "@/components/transactions/category-subtotal"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { toast } from "sonner"
 
@@ -110,6 +111,13 @@ export default function TransaccionesPage() {
         onTypeChange={setTypeFilter}
         onCategoryChange={setCategoryFilter}
       />
+
+      {categoryFilter && !loading && transactions.length > 0 && (
+        <CategorySubtotal
+          transactions={transactions}
+          category={categories.find((c) => c.id === categoryFilter)}
+        />
+      )}
 
       {loading ? (
         <div className="flex justify-center py-10">
