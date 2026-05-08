@@ -81,13 +81,14 @@ export function TransactionForm({ categories, editing, onSubmit, onCancel }: Tra
         <Label>Monto</Label>
         <div className="flex gap-2">
           <Input
-            type="number"
-            step="0.01"
-            min="0"
+            type="text"
             inputMode="decimal"
             placeholder="0.00"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={(e) => {
+              const v = e.target.value.replace(",", ".")
+              if (v === "" || /^\d*\.?\d{0,2}$/.test(v)) setAmount(v)
+            }}
             className="text-xl font-semibold h-12 flex-1"
             required
           />
