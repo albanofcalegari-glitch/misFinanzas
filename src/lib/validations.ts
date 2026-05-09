@@ -17,5 +17,16 @@ export const categorySchema = z.object({
   icon: z.string().min(1).max(50),
 })
 
+export const shoppingListSchema = z.object({
+  name: z.string().min(1, "El nombre es obligatorio").max(100),
+})
+
+export const shoppingListItemSchema = z.object({
+  name: z.string().min(1, "El nombre es obligatorio").max(200),
+  quantity: z.number().int().min(1).default(1),
+})
+
 export type TransactionInput = z.infer<typeof transactionSchema>
 export type CategoryInput = z.infer<typeof categorySchema>
+export type ShoppingListInput = z.infer<typeof shoppingListSchema>
+export type ShoppingListItemInput = z.infer<typeof shoppingListItemSchema>
